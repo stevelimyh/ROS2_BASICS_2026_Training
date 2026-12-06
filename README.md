@@ -35,7 +35,6 @@ To set up your virtual machine for the **ROS 2 Basics Training**, please follow 
 | [**Practice 08**](./Practice%208/README.md) | ROS 2 Service Interface and Server         | Implement a custom service and server node  |
 | [**Practice 09**](./Practice%209/README.md) | ROS 2 Service Client                       | Implement and call a service client node    |
 | [**Practice 10**](./Practice%2010/README.md)| ROS 2 Launch Files                         | Launch multiple nodes using launch files    |
-| [**Final Assessment**](./final_assessment_ros2_basics/README.md) | Integrated ROS 2 Project| Apply all concepts in a complete ROS 2 setup|
 
 ## Repository Structure
 
