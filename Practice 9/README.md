@@ -31,7 +31,6 @@ By the end of this practice, learners will be able to:
     import time
     import rclpy
     from rclpy.node import Node
-    from perception_msgs.srv import GetObjectLocation
     from visualization_msgs.msg import Marker
 
     class ObjectSpawnerNode(Node):
