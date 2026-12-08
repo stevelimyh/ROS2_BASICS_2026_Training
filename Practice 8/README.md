@@ -132,7 +132,7 @@ ssh ubuntu@<ip_address>
 ros2 launch camera_calibration_pkg camera_calibration.launch.py 
 ```
 
-2. Run your image viewer node
+2. Run your ArUco detection node
 
 ```bash
 ros2 run camera_service aruco_detection_node

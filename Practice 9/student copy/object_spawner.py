@@ -1,3 +1,4 @@
+import time
 import rclpy
 from rclpy.node import Node
 from perception_msgs.srv import GetObjectLocation
@@ -58,6 +59,7 @@ def main():
     node = ObjectSpawnerNode()
     while rclpy.ok():
         node.send_request()
+        time.sleep(0.5)  # throttle service calls (also stops an empty send_request spinning the CPU)
     node.destroy_node()
     rclpy.shutdown()
 

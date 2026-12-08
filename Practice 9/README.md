@@ -13,7 +13,7 @@ By the end of this practice, learners will be able to:
 - Interpret and process the response data returned by the service server
 - Use ROS2 visualisation tools
 
-1. **Practice 8A: Creating a ROS2 Service Client**
+1. **Practice 9A: Creating a ROS2 Service Client**
 
    - [9A.1: Creating a Service Client](#9a1-creating-a-service-client)
    - [9A.2: Verifying your Service Client](#9a2-verifying-your-service-client)
@@ -28,6 +28,7 @@ By the end of this practice, learners will be able to:
     - You may use the provided boiler plate code below as a starting point for your code. This file contains the `ObjectSpawnerNode` class to be the Node based object where you will create your client. 
 
     ```python
+    import time
     import rclpy
     from rclpy.node import Node
     from perception_msgs.srv import GetObjectLocation
@@ -88,6 +89,7 @@ By the end of this practice, learners will be able to:
         node = ObjectSpawnerNode()
         while rclpy.ok():
             node.send_request()
+            time.sleep(0.5)  # throttle service calls (also stops an empty send_request spinning the CPU)
         node.destroy_node()
         rclpy.shutdown()
 
@@ -123,7 +125,7 @@ ros2 launch camera_calibration_pkg camera_calibration.launch.py
 
 ```
 
-### 2. Run your image viewer node
+### 2. Run your ArUco detection node (Practice 8)
 
 In another terminal within your VM, ensure that you have **SOURCED YOUR ROS DISTRO AND YOUR WORKSPACE AND EXPORTED THE `ROS_DOMAIN_ID` IN YOUR ENVIRONMENT**, then run the following command:
 
