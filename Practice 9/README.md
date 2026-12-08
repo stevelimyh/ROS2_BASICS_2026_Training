@@ -30,6 +30,8 @@ By the end of this practice, learners will be able to:
     ```python
     import rclpy
     from rclpy.node import Node
+    from perception_msgs.srv import GetObjectLocation
+    from visualization_msgs.msg import Marker
 
     class ObjectSpawnerNode(Node):
         def __init__(self):
@@ -41,25 +43,46 @@ By the end of this practice, learners will be able to:
             #  what is the Client type you need.
             #------------------------------------------------
 
+            # provided, do not modify: publishes the marker for RViz
+            self.marker_publisher = self.create_publisher(Marker, 'visualization_marker', 10)
 
         def send_request(self):
-
             #------------------------------------------------
             #                    TODO:
-            #  Populate the send_request function.This is where you should craft your 
-            #  request and read the response to be passed to the publish_markers function
-            #  In the publish_markers fuction do the follwoing 
+            #  Populate the send_request function. This is where you should craft your
+            #  request and read the response. If an object was detected, print its pose
+            #  and pass it to self.publish_markers()
+            #------------------------------------------------
+            pass
+
+        # provided, do not modify this function
+        def publish_markers(self, pose):
+            marker = Marker()
+            marker.header.frame_id = 'map'  # must match the Fixed Frame in RViz
+            marker.header.stamp = self.get_clock().now().to_msg()
+            marker.ns = 'aruco'
+            marker.id = 0
 
             # Set the pose of the marker
+            marker.pose = pose
 
             # set shape, Arrow: 0; Cube: 1 ; Sphere: 2 ; Cylinder: 3
+            marker.type = Marker.CUBE
+            marker.action = Marker.ADD
 
             # Set the scale of the marker
+            marker.scale.x = 0.1
+            marker.scale.y = 0.1
+            marker.scale.z = 0.1
 
-            # Set the color
+            # Set the color (alpha must be non-zero or the marker is invisible)
+            marker.color.r = 0.0
+            marker.color.g = 1.0
+            marker.color.b = 0.0
+            marker.color.a = 1.0
 
-            #------------------------------------------------
-            
+            self.marker_publisher.publish(marker)
+
     def main():
         rclpy.init()
         node = ObjectSpawnerNode()
@@ -76,7 +99,14 @@ By the end of this practice, learners will be able to:
     
 3. Create a ROS 2 Service **Client** to retrieve the **pose** of the Aruco Marker detected. 
 
-4. Fill up the `send_request` function with the appropriate codes so that the client calls is able to retrieve the pose from the server and print out the pose of the Arucuo tags
+4. Fill up the `send_request` function with the appropriate codes so that the client is able to retrieve the pose from the server, print out the pose of the Aruco tag, and pass it to the provided `publish_markers` function. `publish_markers` publishes a cube `visualization_msgs/msg/Marker` on `/visualization_marker` for RViz; you do not need to modify it.
+
+5. Add `perception_msgs` and `visualization_msgs` as dependencies in your `package.xml`:
+
+    ```xml
+    <depend>perception_msgs</depend>
+    <depend>visualization_msgs</depend>
+    ```
 
 ## 9A.2: Verifying your Service Client
 
